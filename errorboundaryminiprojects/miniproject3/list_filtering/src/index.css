@@ -1,0 +1,91 @@
+:root {
+  --bg: #fbfeff;
+  --card: #ffffff;
+  --accent: #0f62fe;
+  --muted: #6b7280;
+  --surface: #f6fbff;
+}
+
+* { box-sizing: border-box; }
+html,body,#root { height:100%; }
+body {
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  background: linear-gradient(180deg,var(--bg),#eef6ff);
+  color: #0b1220;
+  padding: 2rem;
+  display:flex;
+  justify-content:center;
+}
+
+.app { width:100%; max-width:1000px; }
+
+header { margin-bottom: 1rem; text-align:center; }
+header h1 { margin:0; font-size:1.4rem; }
+.subtitle { color: var(--muted); margin-top: 0.25rem; font-size:0.95rem; }
+
+.list-filter {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(6,12,34,0.06);
+}
+
+/* Filters */
+.filters { margin-bottom: 1rem; }
+.filter-row {
+  display: flex;
+  flex-wrap:wrap;
+  gap: 0.75rem;
+  align-items:center;
+}
+.label {
+  display:flex;
+  flex-direction:column;
+  gap:0.35rem;
+  min-width:160px;
+}
+input[type="search"], select {
+  padding: 0.5rem 0.6rem;
+  border-radius:8px;
+  border:1px solid rgba(15,98,254,0.08);
+  background: var(--surface);
+}
+
+/* Results */
+.results-header {
+  margin-bottom:0.5rem;
+  color: var(--muted);
+}
+.items-list {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:0.5rem;
+}
+.item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0.7rem;
+  border-radius:8px;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border:1px solid rgba(6,12,34,0.04);
+}
+.item-left { max-width: 70%; }
+.item-name { font-weight:600; margin-bottom:0.25rem; }
+.item-desc { color:var(--muted); font-size:0.9rem; }
+
+.item-right { text-align:right; color:var(--muted); font-size:0.95rem; display:flex; flex-direction:column; gap:0.25rem; }
+.item-price { font-weight:700; color:#062e7a; }
+.item-rating { font-size:0.9rem; color: #ffb84d; }
+
+.no-results { padding:1rem; text-align:center; color:var(--muted); }
+
+/* small screens */
+@media (max-width:640px){
+  .filter-row { flex-direction:column; align-items:stretch; }
+  .label { min-width:100%; }
+  .item-left { max-width: 60%; }
+}
